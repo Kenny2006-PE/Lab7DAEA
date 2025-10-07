@@ -10,17 +10,14 @@ namespace Business
 {
     public class BProduct
     {
-        public List<Product> Read()
-        {
-            //Llamar a la capa de datos
-            var products = (new DProduct()).Read();
-            return products;
-        }
+        private readonly DProduct _data = new DProduct();
 
-        public void Create(Product product)
-        {
-            //Llamar a la capa de datos
-            (new DProduct()).Create(product);
-        }
+        public List<Product> Read(bool? onlyActive = null) => _data.Read(onlyActive);
+        public Product? GetById(int id) => _data.GetById(id);
+        public void Create(Product product) => _data.Create(product);
+        public void Update(Product product) => _data.Update(product);
+        public int Delete(int id) => _data.Delete(id); // lógica
+        public int HardDelete(int id, bool force = false) => _data.HardDelete(id, force); // física
+        public void Reactivate(int id) => _data.Reactivate(id);
     }
 }
